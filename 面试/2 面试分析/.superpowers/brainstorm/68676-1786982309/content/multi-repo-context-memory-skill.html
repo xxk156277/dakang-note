@@ -1,0 +1,104 @@
+<h2>多仓库适配：Context、Memory、Rules、Skill 各管什么</h2>
+<p class="subtitle">同一个“新增营销楼层”动作，在本地生活、家居和商超仓库里会映射到不同目录、组件库、脚本和发布链路。</p>
+
+<div class="mockup">
+  <div class="mockup-header">Repository Onboarding：每个仓库先注册一份可验证档案</div>
+  <div class="mockup-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    <div class="placeholder" style="padding:12px"><strong>Repo Profile</strong><br>框架、包管理器、目录、所有者</div>
+    <div class="placeholder" style="padding:12px"><strong>Capability Map</strong><br>组件库、API SDK、埋点 SDK、端能力</div>
+    <div class="placeholder" style="padding:12px"><strong>Command Map</strong><br>安装、Lint、测试、构建、预览</div>
+    <div class="placeholder" style="padding:12px"><strong>Policy Map</strong><br>可写目录、禁改文件、审批人与风险级别</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px">
+  <div class="card">
+    <div class="card-body" style="min-height:360px">
+      <h3>Context：本次请求看什么</h3>
+      <p>由 Context Builder 针对当前阶段动态组装，只放完成任务所需的信息。</p>
+      <ul>
+        <li>当前需求与验收标准</li>
+        <li>目标仓库档案与相关规则</li>
+        <li>调用链、依赖文件和相似实现</li>
+        <li>组件/API/埋点规范检索结果</li>
+        <li>当前阶段的 Token 预算</li>
+      </ul>
+      <p><strong>生命周期：</strong>一次 Agent 请求或一个阶段。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="min-height:360px">
+      <h3>Memory：以后还要记住什么</h3>
+      <p>只保存可追溯、可失效、可更新的事实，不保存 Agent 的随意推断。</p>
+      <ul>
+        <li>任务 Checkpoint 与已批准决策</li>
+        <li>仓库版本化事实与组件能力</li>
+        <li>已确认的代码评审纠错</li>
+        <li>历史故障、适用版本和来源</li>
+        <li>反馈后更新或淘汰的规则候选</li>
+      </ul>
+      <p><strong>生命周期：</strong>跨请求、跨任务，但必须带来源和版本。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="min-height:360px">
+      <h3>Rules：绝不能违反什么</h3>
+      <p>由程序和仓库配置强制执行，不能只写在 Prompt 里。</p>
+      <ul>
+        <li>组织级安全与合规规则</li>
+        <li>仓库级 AGENTS.md / Conventions</li>
+        <li>目录级框架与组件约束</li>
+        <li>本次 Spec 和修改范围</li>
+        <li>命令、网络、Secret 和写权限</li>
+      </ul>
+      <p><strong>优先级：</strong>安全策略 ＞ 仓库规则 ＞ Skill ＞任务指令。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="min-height:360px">
+      <h3>Skill：这类任务怎么做</h3>
+      <p>把反复成功的 SOP 封装成按需加载的操作手册和脚本。</p>
+      <ul>
+        <li><code>add-floor</code>：新增楼层流程</li>
+        <li><code>integrate-api</code>：接口类型与异常态</li>
+        <li><code>add-tracking</code>：曝光/点击埋点契约</li>
+        <li><code>visual-qa</code>：多端截图与回归</li>
+        <li><code>create-pr</code>：PR 模板和证据清单</li>
+      </ul>
+      <p><strong>来源：</strong>真实 Review、事故、规范和成功交付，不是通用教程。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>运行时如何组合</h3>
+  <div class="mock-nav" style="text-align:center;line-height:2">
+    Task + Repo Profile → 选择 Rules 与 Skills → 混合检索相关代码/文档 → 构建阶段 Context<br>
+    → Agent 调用受限 Tools → 产生证据 → 人工/评测反馈 → 仅经审核后更新 Memory/Skill
+  </div>
+</div>
+
+<div class="pros-cons">
+  <div class="pros">
+    <h4>多仓库能稳定复用的关键</h4>
+    <ul><li>公共工作流不感知具体目录</li><li>仓库差异进入 Profile 与 Adapter</li><li>业务经验进入版本化 Skill</li><li>规则由 Tool/CI 再校验一次</li></ul>
+  </div>
+  <div class="cons">
+    <h4>不能做的事情</h4>
+    <ul><li>把整个仓库塞入上下文</li><li>把聊天记录直接当长期记忆</li><li>仅依赖 Prompt 保证权限</li><li>自动把每次成功写成团队规则</li></ul>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>多仓库适配设计正确</h3><p>继续展开失败恢复、安全控制、评估指标和数据闭环。</p></div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">↺</div>
+    <div class="content"><h3>需要调整</h3><p>在终端指出 Context、Memory、Rules 或 Skill 的边界问题。</p></div>
+  </div>
+</div>

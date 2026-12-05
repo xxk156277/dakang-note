@@ -1,0 +1,46 @@
+/* 代码块整体不换行，超出一个横向滚动条 */
+.markdown-rendered pre {
+    white-space: pre !important;
+    word-wrap: normal !important;
+    overflow-wrap: normal !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: thin;
+}
+.markdown-rendered pre::-webkit-scrollbar {
+    height: 2px;
+}
+.markdown-rendered pre::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 1px;
+}
+
+/* 编辑模式：代码行不换行 */
+.cm-s-obsidian .HyperMD-codeblock {
+    white-space: pre !important;
+    word-wrap: normal !important;
+    overflow-wrap: normal !important;
+}
+
+/* 编辑模式：代码块背景容器统一滚动 */
+.cm-s-obsidian .HyperMD-codeblock-bg {
+    overflow-x: auto !important;
+    scrollbar-width: thin;
+}
+.cm-s-obsidian .HyperMD-codeblock-bg::-webkit-scrollbar {
+    height: 2px;
+}
+.cm-s-obsidian .HyperMD-codeblock-bg::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 1px;
+}
+
+/* 内联代码：不换行 + 橘黄色 */
+.cm-s-obsidian span.cm-inline-code,
+.markdown-rendered code {
+    white-space: nowrap !important;
+    color: #d97706 !important;
+    background-color: rgba(217, 119, 6, 0.08);
+    padding: 1px 4px;
+    border-radius: 3px;
+}

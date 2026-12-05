@@ -1,0 +1,41 @@
+<h2>核心数据模型</h2>
+<p class="subtitle">结构化关系放在普通字段，页面 DSL 与模型事件放 JSONB，知识与记忆的 Embedding 放 pgvector。</p>
+
+<div class="mockup">
+  <div class="mockup-header">PostgreSQL 关系图（第一版）</div>
+  <div class="mockup-body" style="padding:18px;background:#f7f8fb">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      <div style="background:#eef4ff;border:2px solid #7792ce;border-radius:9px;padding:12px"><div class="label">User</div><b>用户</b><p style="font-size:12px">email / passwordHash<br>createdAt</p></div>
+      <div style="background:white;border:1px solid #bac5d8;border-radius:9px;padding:12px"><div class="label">Page</div><b>页面</b><p style="font-size:12px">ownerId / title<br>dsl JSONB / version</p></div>
+      <div style="background:white;border:1px solid #bac5d8;border-radius:9px;padding:12px"><div class="label">Conversation</div><b>会话</b><p style="font-size:12px">userId / pageId<br>summary / status</p></div>
+      <div style="background:white;border:1px solid #bac5d8;border-radius:9px;padding:12px"><div class="label">Memory</div><b>长期记忆</b><p style="font-size:12px">userId / content<br>type / vector / expiresAt</p></div>
+
+      <div style="text-align:center;font-size:12px">User 1 → N Page</div>
+      <div style="background:#fff8e8;border:1px solid #d5b262;border-radius:9px;padding:12px"><div class="label">PageSnapshot</div><b>页面快照</b><p style="font-size:12px">pageId / version<br>dsl JSONB / operationId</p></div>
+      <div style="background:white;border:1px solid #bac5d8;border-radius:9px;padding:12px"><div class="label">Message</div><b>消息</b><p style="font-size:12px">conversationId / role<br>content JSONB / sequence</p></div>
+      <div style="background:white;border:1px solid #bac5d8;border-radius:9px;padding:12px"><div class="label">Document</div><b>知识文档</b><p style="font-size:12px">title / source<br>version / checksum</p></div>
+
+      <div style="background:#fff8e8;border:1px solid #d5b262;border-radius:9px;padding:12px"><div class="label">AgentRun</div><b>执行记录</b><p style="font-size:12px">conversationId / status<br>model / tokens / duration</p></div>
+      <div style="background:#fff8e8;border:1px solid #d5b262;border-radius:9px;padding:12px"><div class="label">ToolExecution</div><b>工具执行</b><p style="font-size:12px">runId / toolName<br>args/result JSONB<br>operationId / status</p></div>
+      <div style="text-align:center;font-size:12px">Conversation 1 → N Message<br>AgentRun 1 → N ToolExecution</div>
+      <div style="background:#f0f8f3;border:1px solid #73a585;border-radius:9px;padding:12px"><div class="label">DocumentChunk</div><b>知识切片</b><p style="font-size:12px">documentId / content<br>metadata JSONB / vector</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>关键设计决策</h3>
+  <ul>
+    <li><b>Page 只保存当前版本</b>，PageSnapshot 保存历史版本，支持撤销和审计。</li>
+    <li><b>operationId 唯一</b>，同一工具请求重复到达时不会重复修改页面。</li>
+    <li><b>Message.content 使用 JSONB</b>，可保存 text、retrieval、tool_call、tool_result 等事件。</li>
+    <li><b>Memory 与 DocumentChunk 都有向量</b>，但用途分开：前者检索用户偏好，后者检索搭建知识。</li>
+    <li><b>用户隔离进入所有查询条件</b>，不能只依赖前端传入 ownerId。</li>
+  </ul>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="data-model-approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div><div class="content"><h3>认可核心数据模型</h3><p>继续确认失败处理、测试策略和 CI/CD。</p></div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+# FastAPI 服务与 SSE 响应
+fastapi>=0.115
+uvicorn[standard]>=0.30
+
+# LangGraph 状态图与 LangChain 消息结构
+langgraph>=0.2
+langchain-core>=0.3

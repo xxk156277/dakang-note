@@ -1,0 +1,9 @@
+services:
+  web:
+    # 按当前目录 Dockerfile 完成 Vite 构建和 Nginx 运行镜像制作。
+    build:
+      context: .
+    image: vite-nginx-demo:local
+    ports:
+      # 浏览器访问宿主机 18081，流量进入容器内 Nginx 80。
+      - "18081:80"

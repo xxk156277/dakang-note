@@ -1,0 +1,6 @@
+# 不把本机生成物、依赖和版本控制信息发送给 Docker。
+node_modules
+dist
+.git
+.DS_Store
+npm-debug.log

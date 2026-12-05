@@ -1,0 +1,24 @@
+services:
+  spa-broken:
+    image: nginx:1.29-alpine
+    ports:
+      # 对外暴露故意缺少 SPA 回退的站点。
+      - "18082:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx-spa-broken.conf:/etc/nginx/conf.d/default.conf:ro
+
+  proxy-broken:
+    image: nginx:1.29-alpine
+    ports:
+      # 对外暴露故意连接不上游的代理站点。
+      - "18083:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx-proxy-broken.conf:/etc/nginx/conf.d/default.conf:ro
+
+  hidden-port:
+    # 容器内 Nginx 正常运行，但故意不声明 ports。
+    image: nginx:1.29-alpine
+    volumes:
+      - ./site:/usr/share/nginx/html:ro

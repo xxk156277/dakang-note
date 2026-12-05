@@ -1,0 +1,70 @@
+/* =====================================================================
+   表格样式 —— 与正文同宽对齐 + 视觉美化
+   主题：Minimal + Minimal Theme Settings
+   ---------------------------------------------------------------------
+   ① 对齐：表格宽度 = 正文宽度（--content-line-width），左右边缘与文字齐平
+   ② 外观：圆角外框、表头底色、单元格留白、行悬停、数字等宽对齐
+   整段可随时在「设置 → 外观 → CSS 片段」里关掉
+   ===================================================================== */
+
+
+/* ── ① 对齐：表格容器宽度 = 正文宽度，水平居中 ─────────────────────── */
+/* 说明：Minimal 的默认表格比正文宽 32px（左右各溢出 16px），
+   这里直接改成正文宽度，让表格左右边缘和段落文字完全对齐。 */
+body,
+body.table-wide,
+body.table-max {
+  --container-table-width: var(--content-line-width);
+  --container-table-max-width: var(--content-line-width);
+  --container-table-margin: auto;
+  --table-margin: 0 auto;
+}
+
+
+/* ── ② 外观 ───────────────────────────────────────────────────────── */
+
+/* 圆角外框：border-collapse 必须是 separate，圆角才会生效 */
+.markdown-source-view.mod-cm6 table,
+.markdown-preview-view table,
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* 表头：淡底 + 加粗 */
+.markdown-source-view.mod-cm6 thead th,
+.markdown-preview-view thead th,
+.markdown-rendered thead th {
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+/* 单元格留白：比默认更舒展 */
+.markdown-source-view.mod-cm6 td,
+.markdown-source-view.mod-cm6 th,
+.markdown-preview-view td,
+.markdown-preview-view th {
+  padding: 6px 12px;
+}
+
+/* 数字等宽，数值列上下对齐 */
+.markdown-source-view.mod-cm6 table,
+.markdown-preview-view table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 鼠标悬停整行高亮 */
+.markdown-source-view.mod-cm6 tbody tr:hover > td,
+.markdown-preview-view tbody tr:hover > td {
+  background-color: var(--background-modifier-hover);
+}
+
+/* 首列稍作强调（不想要可删掉这一段） */
+.markdown-source-view.mod-cm6 tbody td:first-child,
+.markdown-preview-view tbody td:first-child {
+  font-weight: 500;
+}

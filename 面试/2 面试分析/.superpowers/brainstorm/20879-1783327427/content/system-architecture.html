@@ -1,0 +1,63 @@
+<h2>AI 页面搭建 Agent：系统架构</h2>
+<p class="subtitle">第一版采用模块化单体：足够覆盖后台与 Agent 核心知识，同时避免微服务分散精力。</p>
+
+<div class="mockup">
+  <div class="mockup-header">一次“创建夏日促销页”请求如何流动</div>
+  <div class="mockup-body" style="padding:20px;background:#f7f8fb">
+    <div style="display:grid;grid-template-columns:1fr 65px 1.2fr 65px 1fr;align-items:center;gap:8px">
+      <div style="background:white;border:1px solid #bdc8da;border-radius:10px;padding:16px">
+        <div class="label">React Web</div>
+        <h3 style="margin:8px 0">三栏工作台</h3>
+        <div>楼层树</div><div>实时画布</div><div>AI 对话</div><div>工具时间线</div>
+      </div>
+      <div style="text-align:center;font-size:22px">⇄<div style="font-size:11px">REST<br>SSE</div></div>
+      <div style="background:#f2f6ff;border:2px solid #7894d2;border-radius:10px;padding:16px">
+        <div class="label">NestJS API</div>
+        <h3 style="margin:8px 0">模块化单体</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px">
+          <div style="background:white;padding:8px;border-radius:6px">Auth</div>
+          <div style="background:white;padding:8px;border-radius:6px">Pages / DSL</div>
+          <div style="background:white;padding:8px;border-radius:6px">Agent Runner</div>
+          <div style="background:white;padding:8px;border-radius:6px">Tool Registry</div>
+          <div style="background:white;padding:8px;border-radius:6px">RAG Retrieval</div>
+          <div style="background:white;padding:8px;border-radius:6px">Memory</div>
+          <div style="background:white;padding:8px;border-radius:6px">Model Adapter</div>
+          <div style="background:white;padding:8px;border-radius:6px">Trace / Logs</div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:22px">⇄<div style="font-size:11px">Prisma<br>SQL</div></div>
+      <div style="background:white;border:1px solid #bdc8da;border-radius:10px;padding:16px">
+        <div class="label">PostgreSQL</div>
+        <h3 style="margin:8px 0">统一数据层</h3>
+        <div>关系表：用户/会话/页面</div>
+        <div>JSONB：DSL/工具事件</div>
+        <div>pgvector：知识与记忆</div>
+        <div>事务：页面操作与快照</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+      <div style="background:white;border:1px solid #bdc8da;border-radius:10px;padding:14px">
+        <div class="label">外部模型</div>
+        <strong>OpenAI / DeepSeek</strong><br>
+        <span style="font-size:13px">通过 ModelAdapter 切换，业务工具不依赖具体模型。</span>
+      </div>
+      <div style="background:white;border:1px solid #bdc8da;border-radius:10px;padding:14px">
+        <div class="label">交付链路</div>
+        <strong>Docker + GitHub Actions + 云部署</strong><br>
+        <span style="font-size:13px">提交后自动 lint、测试、构建镜像并部署。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pros-cons">
+  <div class="pros"><h4>为什么这样设计</h4><ul><li>一个仓库即可理解完整链路</li><li>模块边界清晰，便于单测和面试讲解</li><li>后续可把检索或 Agent 模块拆成独立服务</li></ul></div>
+  <div class="cons"><h4>明确不做</h4><ul><li>微服务与消息队列</li><li>Multi-Agent</li><li>复杂多人协作编辑</li><li>生产级海量向量检索</li></ul></div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="architecture-approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div><div class="content"><h3>认可该架构</h3><p>采用模块化单体，继续确认产品功能与 Agent 数据流。</p></div>
+  </div>
+</div>

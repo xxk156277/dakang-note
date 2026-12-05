@@ -1,0 +1,26 @@
+{
+	"nodes":[
+		{"id":"e4b37d17516fc647","type":"text","text":"系统会提供prompt模板，用户需要选择：\n1. 主题色调\n2. 商品品类\n3. 节日\\最近热点","x":-620,"y":-206,"width":240,"height":166},
+		{"id":"16d8798d886dc1d6","type":"text","text":"用户输入自然语言","x":-320,"y":-148,"width":180,"height":50},
+		{"id":"1d36f97d31833497","type":"text","text":"生成页面大纲","x":-320,"y":-65,"width":180,"height":50},
+		{"id":"bfb6f8aee90db5e4","type":"text","text":"支持拖拽调整楼层顺序\n单楼层选品调整\n楼层重新生成","x":-40,"y":-94,"width":220,"height":108},
+		{"id":"9e80736b8ea07d2e","type":"text","text":"生成三个页面，供用户选择，并加载真实页面","x":-320,"y":14,"width":180,"height":80},
+		{"id":"f555f5ee94951b78","type":"text","text":"后台新建一个活动，并生成三个灰度页面的预览链接和页面截图","x":-620,"y":1,"width":240,"height":106},
+		{"id":"7fc981f6d2ef4db3","type":"text","text":"AI调整","x":-185,"y":200,"width":90,"height":60},
+		{"id":"b12de8a00a009527","type":"text","text":"1. 回答相关问题\n2. 切换图片\n3. 更改楼层样式。\n4. 换商品组\n5. 更换文案\n6. 新增楼层、删除楼层、楼层移动等","x":-45,"y":130,"width":340,"height":200},
+		{"id":"10a7a6d0be79042b","type":"text","text":"手动调整","x":-372,"y":200,"width":105,"height":60},
+		{"id":"b30d285128bfe09f","type":"text","text":"预览、发布","x":-297,"y":360,"width":135,"height":50}
+	],
+	"edges":[
+		{"id":"1bce79f04a131044","fromNode":"16d8798d886dc1d6","fromSide":"bottom","toNode":"1d36f97d31833497","toSide":"top"},
+		{"id":"9e99b0318c00d462","fromNode":"16d8798d886dc1d6","fromSide":"left","toNode":"e4b37d17516fc647","toSide":"right"},
+		{"id":"a5ffdecaa201ed3a","fromNode":"1d36f97d31833497","fromSide":"right","toNode":"bfb6f8aee90db5e4","toSide":"left"},
+		{"id":"3a0d0673be18e34e","fromNode":"1d36f97d31833497","fromSide":"bottom","toNode":"9e80736b8ea07d2e","toSide":"top"},
+		{"id":"58163da08509dc66","fromNode":"9e80736b8ea07d2e","fromSide":"left","toNode":"f555f5ee94951b78","toSide":"right"},
+		{"id":"725484a93ba5a042","fromNode":"9e80736b8ea07d2e","fromSide":"bottom","toNode":"10a7a6d0be79042b","toSide":"top"},
+		{"id":"77a986caf80648e0","fromNode":"9e80736b8ea07d2e","fromSide":"bottom","toNode":"7fc981f6d2ef4db3","toSide":"top"},
+		{"id":"4fb0aac9de7c3ef1","fromNode":"7fc981f6d2ef4db3","fromSide":"right","toNode":"b12de8a00a009527","toSide":"left"},
+		{"id":"29bd1546f59e29a4","fromNode":"10a7a6d0be79042b","fromSide":"bottom","toNode":"b30d285128bfe09f","toSide":"top"},
+		{"id":"c00f3334db1e1875","fromNode":"7fc981f6d2ef4db3","fromSide":"bottom","toNode":"b30d285128bfe09f","toSide":"top"}
+	]
+}

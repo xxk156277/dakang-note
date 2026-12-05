@@ -1,0 +1,4 @@
+# 排除本机依赖和版本控制文件，缩小构建上下文。
+node_modules
+.git
+.DS_Store

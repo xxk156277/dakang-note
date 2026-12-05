@@ -1,0 +1,11 @@
+services:
+  web:
+    # 使用固定小版本，避免 latest 随时间漂移。
+    image: nginx:1.29-alpine
+    ports:
+      # 宿主机 18080 映射到容器内 Nginx 的 80。
+      - "18080:80"
+    volumes:
+      # 教学时直接挂载文件，修改后刷新即可观察；ro 表示容器只读。
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

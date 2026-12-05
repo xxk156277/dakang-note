@@ -1,0 +1,49 @@
+<h2>错误处理、测试与 CI/CD</h2>
+<p class="subtitle">可靠性目标：模型输出只是建议，业务系统决定是否允许执行；每一次失败都可定位，每一次写操作都可验证或恢复。</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">五层防线</div>
+    <div class="mockup-body" style="padding:14px;background:#f7f8fb">
+      <div style="display:grid;gap:7px">
+        <div style="background:#eef4ff;border-left:5px solid #6f8dcc;padding:9px"><b>1 · API 层</b><br><span style="font-size:12px">身份、限流、DTO、请求大小</span></div>
+        <div style="background:#f2f7ff;border-left:5px solid #7894d2;padding:9px"><b>2 · Agent 层</b><br><span style="font-size:12px">最大轮次、超时、中止、Token 预算</span></div>
+        <div style="background:#fff8e8;border-left:5px solid #d0a84f;padding:9px"><b>3 · Tool 层</b><br><span style="font-size:12px">Zod、白名单、权限、operationId、危险确认</span></div>
+        <div style="background:#fff2ed;border-left:5px solid #d17a5c;padding:9px"><b>4 · Domain 层</b><br><span style="font-size:12px">页面状态、字段约束、版本冲突</span></div>
+        <div style="background:#f0f8f3;border-left:5px solid #6d9f7f;padding:9px"><b>5 · Database 层</b><br><span style="font-size:12px">事务、唯一约束、快照、回滚</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">测试金字塔</div>
+    <div class="mockup-body" style="padding:14px;background:#f7f8fb;text-align:center">
+      <div style="margin:0 auto;width:45%;background:#dfe9ff;padding:12px;border-radius:8px 8px 2px 2px"><b>E2E</b><br><span style="font-size:11px">2 条黄金路径</span></div>
+      <div style="margin:5px auto;width:70%;background:#e9f2ff;padding:12px"><b>集成测试</b><br><span style="font-size:11px">API + DB、Agent + Mock Model、RAG 检索</span></div>
+      <div style="margin:5px auto;width:95%;background:#f0f6ff;padding:12px"><b>单元测试</b><br><span style="font-size:11px">DSL、Schema、Tool、Memory、Chunk、权限</span></div>
+      <p style="font-size:12px;text-align:left;margin-top:14px"><b>模型测试原则：</b>业务测试默认使用可控 Fake Model，不依赖真实模型输出；另设少量在线冒烟与 RAG 评估。</p>
+    </div>
+  </div>
+</div>
+
+<h3>重点故障场景</h3>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+  <div class="option"><div class="content"><b>模型异常</b><p>超时、限流、半截 Tool Call、循环不终止</p></div></div>
+  <div class="option"><div class="content"><b>工具异常</b><p>非法字段、重复 operationId、权限不足</p></div></div>
+  <div class="option"><div class="content"><b>数据冲突</b><p>页面版本过期、事务失败、撤销冲突</p></div></div>
+  <div class="option"><div class="content"><b>RAG 异常</b><p>零召回、低相关、恶意文档、错误引用</p></div></div>
+  <div class="option"><div class="content"><b>SSE 异常</b><p>断连、中止、重复事件、恢复状态</p></div></div>
+  <div class="option"><div class="content"><b>记忆异常</b><p>错误提取、敏感信息、过期与用户删除</p></div></div>
+</div>
+
+<h3>CI/CD 门禁</h3>
+<div style="background:#f6f8fc;border:1px solid #bac5d8;border-radius:9px;padding:14px;text-align:center">
+  Pull Request → lint → typecheck → unit → integration → build → Docker image<br>
+  <span style="font-size:12px">main 分支通过后部署测试环境；数据库迁移使用显式步骤，不在应用启动时偷偷执行。</span>
+</div>
+
+<div class="options" style="margin-top:16px">
+  <div class="option" data-choice="reliability-approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div><div class="content"><h3>认可可靠性与测试设计</h3><p>随后形成完整规格文档并进入用户审阅。</p></div>
+  </div>
+</div>

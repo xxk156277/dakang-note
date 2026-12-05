@@ -1,0 +1,82 @@
+<h2>完整 C 端 AI 交付系统：三种架构路线</h2>
+<p class="subtitle">目标：多业务仓库中的楼层级需求，自动交付到 Draft PR、CI 与预览，人工合并。</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:20px">
+      <div class="mock-nav">需求 → 单 Coding Agent → Draft PR</div>
+      <div style="display:flex;gap:8px;margin-top:14px;align-items:center;justify-content:center">
+        <div class="placeholder" style="padding:16px">仓库上下文</div>
+        <strong>→</strong>
+        <div class="placeholder" style="padding:16px">统一 Agent</div>
+        <strong>→</strong>
+        <div class="placeholder" style="padding:16px">CI</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 单 Agent 全包</h3>
+      <p>一个 Agent 完成分析、方案、编码和修复。实现快，但上下文容易污染，复杂需求稳定性较差。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:20px">
+      <div class="mock-nav">工作流引擎控制阶段与门禁</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">
+        <div class="placeholder" style="padding:12px">分析 Agent</div>
+        <div class="placeholder" style="padding:12px">方案 Agent</div>
+        <div class="placeholder" style="padding:12px">编码 Agent</div>
+        <div class="placeholder" style="padding:12px">审查 Agent</div>
+      </div>
+      <div style="text-align:center;margin-top:10px">↓ 共享制品，不共享思维过程 ↓</div>
+      <div class="placeholder" style="padding:12px;margin-top:8px">Spec · Task · Diff · Test Evidence · Trace</div>
+    </div>
+    <div class="card-body">
+      <h3>B. 分阶段多 Agent（推荐）</h3>
+      <p>中心编排器＋专业角色＋确定性门禁。职责清晰、可追踪、可恢复，最适合企业多仓库交付。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:20px">
+      <div class="mock-nav">Supervisor 动态规划与调度</div>
+      <div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px">
+        <div class="placeholder" style="padding:14px">Supervisor</div>
+        <div style="font-size:24px">⇄</div>
+        <div style="display:grid;gap:6px">
+          <div class="placeholder" style="padding:7px">前端专家</div>
+          <div class="placeholder" style="padding:7px">测试专家</div>
+          <div class="placeholder" style="padding:7px">业务专家</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 自治 Agent 团队</h3>
+      <p>Supervisor 动态拆任务、选专家和协商。弹性高，但成本、死循环、责任归属和复现难度最高。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>推荐 B 的原因</h4>
+      <ul>
+        <li>四阶段与简历描述严格对应</li>
+        <li>不同 Agent 只接收必要上下文</li>
+        <li>每阶段都有结构化制品和验收门禁</li>
+        <li>失败可从 Checkpoint 恢复，不必整条重跑</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>需要承担的复杂度</h4>
+      <ul>
+        <li>必须建设工作流状态机和制品协议</li>
+        <li>需要仓库适配、权限和沙箱</li>
+        <li>需要离线评测集与线上指标平台</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle">点击选择一条路线。建议选择 B，然后继续展开完整七层架构。</p>

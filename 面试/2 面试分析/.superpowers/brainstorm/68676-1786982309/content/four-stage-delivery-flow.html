@@ -1,0 +1,74 @@
+<h2>一条楼层需求如何完成端到端交付</h2>
+<p class="subtitle">示例：在某业务首页新增“限时优惠楼层”，接入商品接口，补齐曝光/点击埋点，并适配 H5 与 App WebView。</p>
+
+<div class="mockup">
+  <div class="mockup-header">0. 任务接入与路由</div>
+  <div class="mockup-body" style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center">
+    <div class="placeholder" style="padding:14px;text-align:left"><strong>输入</strong><br>PRD、设计稿、Issue、目标仓库/分支、期望交付时间</div>
+    <div style="font-size:24px">→</div>
+    <div class="placeholder" style="padding:14px;text-align:left"><strong>Repo Adapter</strong><br>识别框架、目录、脚本、组件库、CI、预览与仓库规则</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px">
+  <div class="mockup">
+    <div class="mockup-header">① 需求拆解</div>
+    <div class="mockup-body" style="text-align:left;min-height:390px">
+      <p class="label">Agent</p><p>Requirement Agent</p>
+      <p class="label">读取</p><p>PRD、设计稿、历史同类需求、页面入口、现有埋点</p>
+      <p class="label">工作</p><p>识别用户故事、目标页面、功能边界、端差异、依赖和歧义</p>
+      <p class="label">制品</p><p><code>requirement-spec.json</code><br><code>acceptance-matrix.md</code></p>
+      <p class="label">门禁</p><p>关键字段齐全；P0 问题为 0；产品/研发确认验收标准</p>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">② 技术方案</div>
+    <div class="mockup-body" style="text-align:left;min-height:390px">
+      <p class="label">Agent</p><p>Solution Agent</p>
+      <p class="label">读取</p><p>需求制品、调用链、组件/API/埋点目录、仓库规则</p>
+      <p class="label">工作</p><p>决定复用或新建组件，设计数据流、降级、测试和影响范围</p>
+      <p class="label">制品</p><p><code>design.md</code><br><code>task-dag.json</code><br><code>risk-list.json</code></p>
+      <p class="label">门禁</p><p>文件范围明确；任务可独立验证；高风险方案人工批准</p>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">③ 代码生成</div>
+    <div class="mockup-body" style="text-align:left;min-height:390px">
+      <p class="label">Agent</p><p>Coding Agent（按任务实例化）</p>
+      <p class="label">读取</p><p>单个 Task、相关文件、接口类型、局部规则；不加载整段历史对话</p>
+      <p class="label">工作</p><p>在隔离 Worktree 修改代码，运行局部检查，按失败证据有限修复</p>
+      <p class="label">制品</p><p>原子 Commit、Diff、命令日志、变更说明</p>
+      <p class="label">门禁</p><p>修改范围未越界；类型/Lint/单测通过；修复轮次与预算未超限</p>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">④ 测试验证</div>
+    <div class="mockup-body" style="text-align:left;min-height:390px">
+      <p class="label">Agent</p><p>Test Agent＋独立 Review Agent</p>
+      <p class="label">读取</p><p>需求、方案、最终 Diff、测试结果；不读取编码 Agent 的自我辩解</p>
+      <p class="label">工作</p><p>跑全量 CI、E2E、视觉回归、端适配和埋点契约；审查语义偏差</p>
+      <p class="label">制品</p><p><code>verification-report.json</code><br>预览地址、Draft PR</p>
+      <p class="label">门禁</p><p>所有必选项通过；证据链接完整；人工验收后才能合并</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>Agent 之间如何协作</h3>
+  <p>不让 Agent 通过自由聊天传递结论。上一阶段只能通过版本化、可校验的制品交给下一阶段；编排器验证制品 Schema、审批状态和证据后才改变任务状态。</p>
+  <div class="mock-nav" style="margin-top:10px;text-align:center">INTAKE → REQUIREMENT_APPROVED → DESIGN_APPROVED → IMPLEMENTED → VERIFIED → DRAFT_PR_READY</div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>四阶段流程正确</h3><p>继续展开上下文、记忆、规则与 Skill 如何让多个仓库都能稳定运行。</p></div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">↺</div>
+    <div class="content"><h3>需要调整</h3><p>在终端指出哪一个阶段不符合预期。</p></div>
+  </div>
+</div>

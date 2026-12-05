@@ -1,0 +1,56 @@
+<h2>AI 页面搭建 Agent：第一版布局</h2>
+<p class="subtitle">请选择最适合面试演示的工作台结构。重点不是视觉花活，而是让 Agent 的思考、工具调用与页面变化一眼可见。</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:16px;min-height:250px;background:#f6f7fb">
+      <div style="display:grid;grid-template-columns:180px 1fr 270px;gap:8px;height:220px">
+        <div style="border:1px solid #ccd2df;border-radius:8px;padding:10px;background:white">
+          <div class="label">楼层树</div><br>头图<br>商品区<br>优惠券<br>页脚
+        </div>
+        <div style="border:1px solid #ccd2df;border-radius:8px;padding:10px;background:white;text-align:center">
+          <div class="label">实时画布</div>
+          <div style="margin-top:18px;background:#dce8ff;padding:18px;border-radius:6px">夏日主视觉</div>
+          <div style="margin-top:8px;background:#fff2d6;padding:25px;border-radius:6px">商品列表</div>
+        </div>
+        <div style="border:1px solid #7b91c9;border-radius:8px;padding:10px;background:#f9fbff">
+          <div class="label">AI 对话</div><br>
+          <div style="background:#eaf0ff;padding:8px;border-radius:6px">创建夏日促销页</div>
+          <div style="margin-top:8px;font-size:12px">✓ 查询搭建规范<br>✓ 新增头图<br>● 新增商品区</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body"><h3>A · 三栏专业工作台（推荐）</h3><p>楼层树、实时画布、AI 对话并列。最像真实低代码产品，也最适合展示 Agent 如何改变页面。</p></div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:16px;min-height:250px;background:#f6f7fb">
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:8px;height:220px">
+        <div style="border:1px solid #ccd2df;border-radius:8px;padding:10px;background:white;text-align:center">
+          <div class="label">页面画布 + 悬浮楼层工具</div>
+          <div style="margin-top:18px;background:#dce8ff;padding:25px;border-radius:6px">营销头图</div>
+          <div style="margin-top:8px;background:#fff2d6;padding:35px;border-radius:6px">商品区域</div>
+        </div>
+        <div style="border:1px solid #7b91c9;border-radius:8px;padding:10px;background:#f9fbff">
+          <div class="label">AI 对话 + 执行时间线</div><br>
+          <div style="font-size:12px">检索规范 → 规划 → 工具调用 → 结果</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body"><h3>B · 双栏演示型</h3><p>画布更大、实现更快；楼层结构藏在画布内，后台工具感较弱，但现场演示聚焦。</p></div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:16px;min-height:250px;background:#f6f7fb">
+      <div style="border:1px solid #7b91c9;border-radius:8px;padding:10px;background:white;height:200px">
+        <div class="label">聊天优先</div>
+        <div style="margin:12px 0;background:#eaf0ff;padding:10px;border-radius:6px">帮我创建一个促销页</div>
+        <div style="font-size:12px">Agent 已执行 4 个工具</div>
+        <div style="margin-top:12px;border:1px solid #ccd2df;padding:12px;border-radius:6px">页面预览卡片（点击展开）</div>
+      </div>
+    </div>
+    <div class="card-body"><h3>C · Chat-first</h3><p>最像通用 AI 产品，实现最省事；但页面编辑、DSL 和复杂业务操作的差异化不够明显。</p></div>
+  </div>
+</div>
+
+<p class="subtitle">点击一个方案完成选择；也可以回到对话中说想组合哪些部分。</p>

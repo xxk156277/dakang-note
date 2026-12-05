@@ -1,0 +1,79 @@
+<h2>方案 B：完整的分阶段多 Agent 交付架构</h2>
+<p class="subtitle">控制面负责“怎么安全地交付”，执行面负责“在隔离环境中完成代码修改”。</p>
+
+<div class="mockup">
+  <div class="mockup-header">控制面 Control Plane</div>
+  <div class="mockup-body" style="display:grid;gap:10px">
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">1. 接入层</div>
+      <div class="placeholder" style="padding:12px;text-align:left">CLI / Web Console / Issue Webhook → 身份、项目、需求附件、目标分支、风险等级</div>
+    </div>
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">2. 编排层</div>
+      <div class="placeholder" style="padding:12px;text-align:left"><strong>Workflow Engine</strong>：状态机、Checkpoint、人工审批、重试、超时、预算、取消、补偿</div>
+    </div>
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">3. Agent 层</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+        <div class="placeholder" style="padding:10px">需求分析</div>
+        <div class="placeholder" style="padding:10px">架构/方案</div>
+        <div class="placeholder" style="padding:10px">任务编码</div>
+        <div class="placeholder" style="padding:10px">测试修复</div>
+        <div class="placeholder" style="padding:10px">独立审查</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">4. 上下文与记忆</div>
+      <div class="placeholder" style="padding:12px;text-align:left">Context Builder：PRD、目标代码、依赖图、历史需求、组件/API/埋点规范；短期任务状态＋仓库级长期知识</div>
+    </div>
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">5. 规则与 Skill</div>
+      <div class="placeholder" style="padding:12px;text-align:left">全局安全规则 → 仓库 AGENTS.md → 目录级约束 → 场景 Skill → 本次任务 Spec；越靠后越具体</div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;font-size:24px;margin:10px">↓ 结构化制品：Requirement · Design · Task · Diff · Test Evidence ↓</div>
+
+<div class="mockup">
+  <div class="mockup-header">执行面 Execution Plane</div>
+  <div class="mockup-body" style="display:grid;gap:10px">
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">6. 工具与适配</div>
+      <div class="placeholder" style="padding:12px;text-align:left">Repo Adapter、代码检索、文件 Patch、组件/API/埋点目录、Git、测试、浏览器、CI、Preview、PR</div>
+    </div>
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">7. 沙箱与验证</div>
+      <div class="placeholder" style="padding:12px;text-align:left">独立 Worktree/Container；权限白名单；Typecheck、Lint、Unit、E2E、视觉回归、埋点 Contract、AI Review</div>
+    </div>
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:stretch">
+      <div class="label" style="display:flex;align-items:center">8. 评估与观测</div>
+      <div class="placeholder" style="padding:12px;text-align:left">Run/Step/Tool Trace、Token/耗时/错误；离线黄金集；线上采纳率、返工率、逃逸缺陷、单个有效 PR 成本</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:22px">
+  <h3>关键边界</h3>
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>模型负责</h4>
+      <ul><li>理解需求与发现歧义</li><li>选择工具、提出方案、生成局部代码</li><li>基于错误证据进行有限修复</li></ul>
+    </div>
+    <div class="cons">
+      <h4>程序负责</h4>
+      <ul><li>状态流转、权限、预算和停止条件</li><li>Schema、测试、CI、合并门禁</li><li>审计、回滚和生产责任边界</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>架构方向正确</h3><p>继续展开一条楼层需求如何穿过四阶段、每一步输入输出什么。</p></div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">↺</div>
+    <div class="content"><h3>需要调整</h3><p>在终端告诉我哪一层与你理解的项目不一致。</p></div>
+  </div>
+</div>

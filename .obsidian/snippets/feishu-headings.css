@@ -1,0 +1,129 @@
+/* ============================================
+   仿飞书标题 & 全局样式
+   基于 Minimal Theme + Style Settings
+   ============================================ */
+
+:root {
+  --h1-weight: 700;
+  --h2-weight: 600;
+  --h-line-color: #E5E7EB;
+  --feishu-blue: #1456F0;
+}
+
+
+/* ── 标题字号 ── */
+.markdown-rendered h1 { font-size: 1.6em; }
+.markdown-rendered h2 { font-size: 1.4em; }
+.markdown-rendered h3 { font-size: 1.25em; }
+.markdown-rendered h4 { font-size: 1.1em; }
+.markdown-rendered h5 { font-size: 1.0em; }
+.markdown-rendered h6 { font-size: 0.9em; }
+
+/* ── 标题字重 ── */
+.markdown-rendered h1  { font-weight: 700 !important; }
+.markdown-rendered h2  { font-weight: 600 !important; }
+.markdown-rendered h3  { font-weight: 600 !important; }
+.markdown-rendered h4  { font-weight: 500 !important; }
+.markdown-rendered h5  { font-weight: 500 !important; }
+.markdown-rendered h6  { font-weight: 500 !important; }
+
+/* ── 标题颜色 ── */
+.markdown-rendered h1,
+.markdown-rendered h2 { color: #111111 !important; }
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 { color: #333333 !important; }
+
+/* ── h1 通底分割线，最强突出 ── */
+.markdown-rendered h1 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--h-line-color);
+  margin-bottom: 24px;
+}
+
+/* ── h2 短分割线 ── */
+.markdown-rendered h2 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--h-line-color);
+  width: 60%;
+  margin-bottom: 18px;
+}
+
+/* ── h3-h6 无下划线，靠字号区分 ── */
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  border-bottom: none;
+}
+.markdown-rendered h3 { margin-bottom: 12px; }
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 { margin-bottom: 8px; }
+
+/* ── 正文字色 ── */
+.markdown-rendered p,
+.cm-s-obsidian { color: #4E5969; }
+
+/* ── 引用块：蓝色细竖线 + 极浅灰背景 ── */
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--feishu-blue);
+  background: rgba(20, 86, 240, 0.03);
+  color: #86909C;
+  padding: 8px 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ── 代码块：浅灰底 + 圆角 ── */
+.markdown-rendered pre {
+  background: #F6F8FA;
+  border-radius: 4px;
+  box-shadow: none;
+  border: 1px solid #E5E7EB;
+}
+
+/* ── 内联代码 ── */
+.markdown-rendered code {
+  background: rgba(20, 86, 240, 0.06);
+  color: #1456F0;
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+/* ── 链接统一飞书蓝 ── */
+.markdown-rendered a {
+  color: var(--feishu-blue);
+}
+
+/* ── 分割线：细浅灰短线 ── */
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid #E5E7EB;
+  width: 30%;
+  margin: 24px auto;
+}
+
+/* ── 表格 ── */
+.markdown-rendered table {
+  border: 1px solid #E5E7EB;
+}
+.markdown-rendered th {
+  background: #F6F8FA;
+  font-weight: 600;
+  color: #1D2129;
+}
+.markdown-rendered td,
+.markdown-rendered th {
+  border: 1px solid #E5E7EB;
+  padding: 8px 12px;
+}
+
+/* ── 列表间宽松 ── */
+.markdown-rendered li { margin-bottom: 2px; }
+
+/* ── 图片轻微圆角 ── */
+.markdown-rendered img {
+  border-radius: 4px;
+  max-width: 80%;
+}

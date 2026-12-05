@@ -1,0 +1,74 @@
+<h2>失败恢复与安全治理：不允许 Agent 无限试错</h2>
+<p class="subtitle">每一步先固化 Checkpoint 和证据，再根据失败类型决定重试、降级、回滚或转人工。</p>
+
+<div class="mockup">
+  <div class="mockup-header">任务状态机</div>
+  <div class="mockup-body">
+    <div class="mock-nav" style="text-align:center;line-height:2.2">
+      CREATED → ANALYZING → REQUIREMENT_REVIEW → PLANNING → DESIGN_REVIEW<br>
+      → IMPLEMENTING → VERIFYING → DRAFT_PR_READY → HUMAN_REVIEW → CLOSED
+    </div>
+    <div style="text-align:center;font-size:22px;margin:10px">↘ 任意执行态失败时进入 Failure Router ↙</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+      <div class="placeholder" style="padding:10px"><strong>WAIT_INPUT</strong><br>需求不确定</div>
+      <div class="placeholder" style="padding:10px"><strong>RETRYABLE</strong><br>模型/网络瞬时错误</div>
+      <div class="placeholder" style="padding:10px"><strong>REPAIRING</strong><br>代码或测试失败</div>
+      <div class="placeholder" style="padding:10px"><strong>BLOCKED</strong><br>权限/策略冲突</div>
+      <div class="placeholder" style="padding:10px"><strong>ABORTED</strong><br>超时/超预算/取消</div>
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:16px">
+  <div class="mockup">
+    <div class="mockup-header">Failure Router：不同失败不同处置</div>
+    <div class="mockup-body" style="text-align:left">
+      <table style="width:100%;border-collapse:collapse">
+        <tr><th style="text-align:left;padding:8px">失败类型</th><th style="text-align:left;padding:8px">处理方式</th></tr>
+        <tr><td style="padding:8px">需求含糊/相互矛盾</td><td style="padding:8px">停止并提出最少澄清项，不猜测</td></tr>
+        <tr><td style="padding:8px">模型超时/限流</td><td style="padding:8px">从当前 Checkpoint 重试；达到上限后降级模型或转人工</td></tr>
+        <tr><td style="padding:8px">代码检查失败</td><td style="padding:8px">只把错误证据和相关文件交给 Repair Agent；最多 2–3 轮</td></tr>
+        <tr><td style="padding:8px">CI/预览基础设施故障</td><td style="padding:8px">标记环境失败，不算代码失败；等待或人工重跑</td></tr>
+        <tr><td style="padding:8px">越权写入/危险命令</td><td style="padding:8px">立即阻断并审计，不允许模型自行绕过</td></tr>
+        <tr><td style="padding:8px">预算、时长或 Diff 超限</td><td style="padding:8px">保留制品，终止本轮并请求重新拆分任务</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">执行安全边界</div>
+    <div class="mockup-body" style="text-align:left">
+      <ol>
+        <li><strong>环境隔离：</strong>每个任务独立 Worktree/Container，固定 Base SHA。</li>
+        <li><strong>权限最小化：</strong>读写目录、命令、网络域名和工具白名单。</li>
+        <li><strong>Secret 隔离：</strong>模型不读取密钥；工具代理完成鉴权操作。</li>
+        <li><strong>幂等与并发：</strong>taskId、operationId、文件租约和乐观版本检查。</li>
+        <li><strong>发布边界：</strong>只能创建 Draft PR 和预览，不能自动合并或生产发布。</li>
+        <li><strong>完整审计：</strong>记录模型版本、Prompt 版本、Tool Call、Diff、命令和审批人。</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>Checkpoint 保存什么</h3>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+    <div class="placeholder" style="padding:10px">状态与阶段</div>
+    <div class="placeholder" style="padding:10px">制品版本</div>
+    <div class="placeholder" style="padding:10px">Base/Head SHA</div>
+    <div class="placeholder" style="padding:10px">预算与重试次数</div>
+    <div class="placeholder" style="padding:10px">工具副作用记录</div>
+  </div>
+  <p>恢复时从已批准制品重新构建上下文，不回放一大段自由对话；已经提交的 Git 变更和外部副作用不会伪装成“未发生”。</p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>安全与恢复设计正确</h3><p>继续展开如何证明“提效 50%、AI 提交占比 70%”以及如何防止指标造假。</p></div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">↺</div>
+    <div class="content"><h3>需要调整</h3><p>在终端指出失败处理或权限边界的问题。</p></div>
+  </div>
+</div>

@@ -1,0 +1,102 @@
+<h2>评估与数据闭环：数字必须能追溯到一次 PR</h2>
+<p class="subtitle">采集链路：CLI/Agent Trace → Git Patch Provenance → CI/Preview → PR Review/Merge → 线上缺陷与回滚。</p>
+
+<div class="mockup">
+  <div class="mockup-header">事件采集与归因</div>
+  <div class="mockup-body">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:center">
+      <div class="placeholder" style="padding:10px">task.created</div>
+      <div class="placeholder" style="padding:10px">agent.step</div>
+      <div class="placeholder" style="padding:10px">patch.generated</div>
+      <div class="placeholder" style="padding:10px">developer.edited</div>
+      <div class="placeholder" style="padding:10px">ci.completed</div>
+      <div class="placeholder" style="padding:10px">pr.merged</div>
+    </div>
+    <p style="margin-top:12px">所有事件用 <code>taskId + runId + repoId + base/head SHA + patchId</code> 串联；CLI 插件记录 AI Patch，Git/PR 插件比较最终合并 Diff，CI 与缺陷平台补充质量结果。</p>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+  <div class="card">
+    <div class="card-body" style="min-height:300px">
+      <h3>① 开发提效 50%</h3>
+      <p><strong>推荐口径：</strong>同类楼层需求的人力活跃时间下降比例。</p>
+      <div class="placeholder" style="padding:12px">(基线中位人时 − AI组中位人时)<br>÷ 基线中位人时</div>
+      <ul>
+        <li>按新增/改造、仓库和复杂度分层比较</li>
+        <li>计入澄清、编码、Review和返工</li>
+        <li>同时报告端到端 Lead Time 的中位数/P90</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="min-height:300px">
+      <h3>② AI 代码贡献率 70%</h3>
+      <p><strong>推荐口径：</strong>最终合并 Diff 中仍存活的 AI 新增/修改行占比。</p>
+      <div class="placeholder" style="padding:12px">合并时存活的 AI 变更行<br>÷ 合并 PR 的有效变更行</div>
+      <ul>
+        <li>通过 patchId 和 Diff 映射追踪来源</li>
+        <li>排除 lockfile、生成文件和纯格式化</li>
+        <li>人工改写后只计算实际保留部分</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="min-height:300px">
+      <h3>③ AI 代码采纳率</h3>
+      <p><strong>不要与贡献率混用：</strong>衡量 Agent 提议的代码有多少被最终接受。</p>
+      <div class="placeholder" style="padding:12px">合并时存活的 AI 变更行<br>÷ Agent 总生成有效行</div>
+      <ul>
+        <li>反映生成浪费和人工重写程度</li>
+        <li>需要区分首轮采纳与修复后采纳</li>
+        <li>按仓库、Skill、模型和需求类型分析</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+  <div class="mockup">
+    <div class="mockup-header">质量护栏：提效不能靠降低质量</div>
+    <div class="mockup-body" style="text-align:left">
+      <ul>
+        <li>First-pass CI Rate：第一次提交即通过 CI 的比例</li>
+        <li>Human Rework Rate：合并前人工重写比例</li>
+        <li>Review Defect Rate：人工发现的需求偏差和代码缺陷</li>
+        <li>Escaped Defect Rate：上线后缺陷、回滚和热修比例</li>
+        <li>Cost per Accepted PR：模型、CI和人工成本之和</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">评估闭环</div>
+    <div class="mockup-body" style="text-align:left">
+      <ol>
+        <li><strong>离线：</strong>用真实历史需求脱敏形成黄金集，固定仓库快照和验收脚本。</li>
+        <li><strong>上线：</strong>先影子运行，再小流量试点，最后逐仓库放量。</li>
+        <li><strong>诊断：</strong>按 Agent、模型、Skill、仓库和失败阶段切分指标。</li>
+        <li><strong>改进：</strong>评测通过后才能升级 Prompt、Skill、Tool 或模型版本。</li>
+        <li><strong>回归：</strong>每次版本发布重跑黄金集，防止局部优化造成能力退化。</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:18px">
+  <h3>事实边界</h3>
+  <p>“20+需求、提效50%、贡献率70%”只有在任务样本、统计周期、分母、排除项和质量护栏都明确时才可信。若没有这些原始数据，面试中只能表述为团队统计口径或待核实结果，不能现场推导。</p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>指标与数据闭环正确</h3><p>继续展开技术部署、服务与数据模型，以及这套系统如何逐步上线。</p></div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">↺</div>
+    <div class="content"><h3>需要调整</h3><p>在终端指出你们实际使用的指标口径。</p></div>
+  </div>
+</div>

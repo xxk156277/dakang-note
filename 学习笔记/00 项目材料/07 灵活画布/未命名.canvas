@@ -1,0 +1,19 @@
+{
+	"nodes":[
+		{"id":"90b314cb01a2de28","x":-183,"y":-380,"width":89,"height":60,"type":"text","text":"根画布"},
+		{"id":"29e9023f509e5d9d","type":"text","text":"floorConfig：楼层配置\ncanvasConfig：画布尺寸","x":-580,"y":-109,"width":223,"height":78},
+		{"id":"9915741ea3dcb78b","x":-267,"y":-139,"width":258,"height":138,"type":"text","text":"category ：元素池 \ndataSource：数据源\nflexibleData：选中太"},
+		{"id":"fbbc0e93fcc178ac","type":"text","text":"elementList：元素列表","x":140,"y":-109,"width":200,"height":62},
+		{"id":"3a8b8526a484386b","type":"text","text":"布局元素\ntype：Layou","x":40,"y":80,"width":200,"height":62},
+		{"id":"c123700078f18a1d","type":"text","text":"elementList：元素列表","x":40,"y":220,"width":200,"height":62},
+		{"id":"bbe818684ef60493","type":"text","text":"普通元素\n图片/文字/价格/视频等","x":280,"y":80,"width":200,"height":62}
+	],
+	"edges":[
+		{"id":"70cda3ef812dde9f","fromNode":"90b314cb01a2de28","fromSide":"bottom","toNode":"29e9023f509e5d9d","toSide":"top"},
+		{"id":"5d61819405f542b2","fromNode":"90b314cb01a2de28","fromSide":"bottom","toNode":"9915741ea3dcb78b","toSide":"top"},
+		{"id":"5d80c937cf4d3a34","fromNode":"90b314cb01a2de28","fromSide":"bottom","toNode":"fbbc0e93fcc178ac","toSide":"top"},
+		{"id":"cf72d7acbd4a2d66","fromNode":"fbbc0e93fcc178ac","fromSide":"bottom","toNode":"3a8b8526a484386b","toSide":"top"},
+		{"id":"71bbc52bfa9f88a8","fromNode":"fbbc0e93fcc178ac","fromSide":"bottom","toNode":"bbe818684ef60493","toSide":"top"},
+		{"id":"c1db7c00ae939598","fromNode":"3a8b8526a484386b","fromSide":"bottom","toNode":"c123700078f18a1d","toSide":"top"}
+	]
+}
